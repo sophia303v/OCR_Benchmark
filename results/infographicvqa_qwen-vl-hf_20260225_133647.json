@@ -1,0 +1,35 @@
+{
+  "metric": "anls",
+  "average_score": 0.55,
+  "num_samples": 20,
+  "scores": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "engine": "qwen-vl-hf",
+  "dataset": "infographicvqa",
+  "timestamp": "2026-02-25T13:36:47.940697",
+  "token_usage": {
+    "prompt_tokens": 592,
+    "completion_tokens": 44,
+    "total_tokens": 636
+  }
+}

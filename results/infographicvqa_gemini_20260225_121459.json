@@ -1,0 +1,35 @@
+{
+  "metric": "anls",
+  "average_score": 0.9947,
+  "num_samples": 20,
+  "scores": [
+    1.0,
+    1.0,
+    0.8947368421052632,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "engine": "gemini",
+  "dataset": "infographicvqa",
+  "timestamp": "2026-02-25T12:14:59.341194",
+  "token_usage": {
+    "prompt_tokens": 55666,
+    "completion_tokens": 56,
+    "total_tokens": 55722
+  }
+}

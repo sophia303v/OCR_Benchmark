@@ -1,0 +1,35 @@
+{
+  "metric": "anls",
+  "average_score": 0.1625,
+  "num_samples": 20,
+  "scores": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.75,
+    0.0,
+    0.0
+  ],
+  "engine": "easyocr+gemini",
+  "dataset": "chartqa",
+  "timestamp": "2026-02-25T15:19:35.820054",
+  "token_usage": {
+    "prompt_tokens": 3642,
+    "completion_tokens": 98,
+    "total_tokens": 3740
+  }
+}
