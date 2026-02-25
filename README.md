@@ -8,7 +8,8 @@
 
 | 方法 | DocVQA | InfographicVQA | ChartQA |
 |------|--------|----------------|---------|
-| **Gemini 2.0 Flash** (VLM) | **0.9604** | **0.9947** | **0.8217** |
+| **Gemini 2.0 Flash** (VLM) | **0.9947** | **0.9947** | **0.8217** |
+| **Qwen2.5-VL-7B** (VLM, 免費) | 0.9083 | 0.9000 | - |
 | EasyOCR + Gemini (OCR+LLM) | - | - | 0.7833 |
 | Tesseract (OCR) | 0.8100 | 0.9477 | 0.7467 |
 | EasyOCR (OCR) | 0.8502 | 0.9413 | 0.5519 |
@@ -30,6 +31,7 @@
 
 ### VLM (Vision Language Model)
 - **Gemini 2.0 Flash** — Google VLM，透過 API 呼叫
+- **Qwen2.5-VL-7B** — 開源 VLM，透過 HuggingFace Inference API 免費使用
 
 ### 混合模式
 - **OCR + LLM** — 先用 OCR 抽文字，再搭配 LLM 回答問題（如 `easyocr+gemini`）
