@@ -22,6 +22,24 @@
 
 詳細分析見 [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md)。
 
+## OCR 技術分類
+
+| 類別 | 做什麼 | 代表工具/模型 | 適用場景 |
+|------|--------|--------------|----------|
+| **傳統 OCR** | 把圖片裡的字抓出來 | Tesseract、EasyOCR、PaddleOCR | 只需要文字輸出，文件格式單純 |
+| **OCR + 文件理解模型** | 讀字 + 理解版面、表格、欄位結構 | LayoutLM、Donut、Nougat、Pix2Struct | Invoice parsing、表格抽取、key-value extraction |
+| **OCR LLM / VLM** | 看圖讀字 + 語意理解，直接回答問題 | Gemini、Qwen-VL、InternVL、GOT-OCR | 問答（「總金額多少？」）、摘要、轉 JSON |
+
+### 架構差異
+
+```
+傳統 OCR:        影像 → OCR engine → 文字
+OCR + LLM:       影像 → OCR engine → 文字 → LLM 整理/理解
+VLM (端到端):    影像 → VLM → 直接回答
+```
+
+> **本專案的核心發現**：VLM 端到端直接看圖 > OCR + LLM 管線。多加 OCR 文字不但沒有幫助，反而可能引入雜訊（見 [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md)）。
+
 ## 支援的方法
 
 ### 傳統 OCR
