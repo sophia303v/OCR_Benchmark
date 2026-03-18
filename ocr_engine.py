@@ -50,6 +50,14 @@ class OCREngine:
                 raise ValueError(f"{cfg['env_key']} not set")
             self.engine = OpenAI(api_key=api_key, base_url=cfg["base_url"])
 
+        elif self.engine_name in ("glm-ocr", "glm-ocr-ollama"):
+            from openai import OpenAI
+            cfg = VLM_MODELS[self.engine_name]
+            api_key = os.getenv(cfg["env_key"], "") if cfg["env_key"] else "ollama"
+            if cfg["env_key"] and not api_key:
+                raise ValueError(f"{cfg['env_key']} not set")
+            self.engine = OpenAI(api_key=api_key, base_url=cfg["base_url"])
+
         elif self.engine_name in ("got-ocr", "qwen-vl-hf"):
             from huggingface_hub import InferenceClient
             api_key = os.getenv("HF_API_KEY", "")
@@ -89,6 +97,8 @@ class OCREngine:
         elif self.engine_name == "gemini":
             return self._run_gemini(image)
         elif self.engine_name in ("qwen-vl", "internvl"):
+            return self._run_openai_vlm(image)
+        elif self.engine_name in ("glm-ocr", "glm-ocr-ollama"):
             return self._run_openai_vlm(image)
         elif self.engine_name in ("got-ocr", "qwen-vl-hf"):
             return self._run_hf_vlm(image)
@@ -270,6 +280,8 @@ class OCREngine:
         elif self.engine_name == "gemini":
             return [self._run_gemini(img) for img in pil_images]
         elif self.engine_name in ("qwen-vl", "internvl"):
+            return [self._run_openai_vlm(img) for img in pil_images]
+        elif self.engine_name in ("glm-ocr", "glm-ocr-ollama"):
             return [self._run_openai_vlm(img) for img in pil_images]
         elif self.engine_name in ("got-ocr", "qwen-vl-hf"):
             return [self._run_hf_vlm(img) for img in pil_images]

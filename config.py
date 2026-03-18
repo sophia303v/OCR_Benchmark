@@ -13,7 +13,7 @@ DATASETS_DIR.mkdir(exist_ok=True)
 OCR_ENGINES = ["easyocr", "paddleocr", "tesseract"]
 
 # VLM engines (vision-language models via API)
-VLM_ENGINES = ["gemini", "qwen-vl-hf", "got-ocr"]
+VLM_ENGINES = ["gemini", "qwen-vl-hf", "got-ocr", "glm-ocr", "glm-ocr-ollama"]
 
 ALL_ENGINES = OCR_ENGINES + VLM_ENGINES
 
@@ -50,6 +50,20 @@ VLM_MODELS = {
         "provider": "huggingface",
         "env_key": "HF_API_KEY",
         "description": "Qwen2.5-VL-7B (HuggingFace 免費)",
+    },
+    "glm-ocr": {
+        "model_id": "glm-ocr",
+        "provider": "zhipu",
+        "env_key": "ZHIPU_API_KEY",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4",
+        "description": "GLM-OCR 0.9B (智譜 API)",
+    },
+    "glm-ocr-ollama": {
+        "model_id": "glm-ocr",
+        "provider": "ollama",
+        "env_key": "",
+        "base_url": "http://localhost:11434/v1",
+        "description": "GLM-OCR 0.9B (Ollama 本地免費)",
     },
 }
 

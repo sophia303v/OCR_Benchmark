@@ -59,6 +59,8 @@ def run_vqa_benchmark(dataset_name: str = "docvqa", engine_name: str = "easyocr"
         "internvl": "vlm_qa",
         "got-ocr": "hf_vlm_qa",
         "qwen-vl-hf": "hf_vlm_qa",
+        "glm-ocr": "vlm_qa",
+        "glm-ocr-ollama": "vlm_qa",
     }
 
     # Check if this is an OCR+LLM pipeline (e.g. "easyocr+gemini")
